@@ -70,7 +70,12 @@ export const metadata: Metadata = {
       { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
     ],
   },
-  manifest: '/manifest.json',
+  manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    title: 'Sweet Psilocybe',
+    statusBarStyle: 'black-translucent',
+  },
   alternates: {
     canonical: siteUrl,
   },

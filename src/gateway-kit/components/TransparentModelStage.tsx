@@ -1,11 +1,12 @@
 "use client";
 
-import React, { Component, Suspense, useEffect, useRef, useState } from "react";
+import React, { Component, Suspense, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import SanctuaryCenterpiece from "./SanctuaryCenterpiece";
 import type { GatewaySkinV1 } from "../spec";
 import type { OrbitalNavItem } from "./OrbitalNavigation";
+import { useDevicePerformanceTier } from "@/lib/devicePerformance";
 
 interface TransparentModelStageProps {
   skin: GatewaySkinV1;
@@ -140,16 +141,24 @@ export default function TransparentModelStage({
   spinTrigger,
 }: TransparentModelStageProps) {
   const [webglLost, setWebglLost] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const perfTier = useDevicePerformanceTier();
+  const isMobile = perfTier !== "desktop";
 
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768);
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, []);
-
-  if (webglLost) return null;
+  // Low-end Android / Data Saver / Reduced Motion: skip 1.8 MB 3D WebGL and show instant 2D Mushroom Spirit crest
+  if (webglLost || perfTier === "low") {
+    return (
+      <div className="pointer-events-none fixed inset-0 z-20 flex items-center justify-center">
+        <img
+          src="/images/crest-clean.png"
+          alt=""
+          aria-hidden="true"
+          width={180}
+          height={180}
+          className="h-36 w-36 rounded-full object-contain opacity-95 drop-shadow-[0_0_24px_rgba(246,175,207,0.45)] sm:h-44 sm:w-44"
+        />
+      </div>
+    );
+  }
 
   const accentColor = activeDoor?.accent || "#FFE0A3";
 

@@ -8,6 +8,7 @@ import { GlobalStyles } from './GlobalStyles';
 import { Footer, Header } from '..';
 import { usePathname } from 'next/navigation';
 import PageBackdrop from '@/gateway-kit/components/PageBackdrop';
+import PwaInstallPrompt from '@/components/Common/PwaInstallPrompt';
 
 const GATEWAY_ROUTES = new Set(['/', '/gateway']);
 
@@ -30,6 +31,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       <StyledComponentsRegistry>
         <GlobalStyles />
         {children}
+        <PwaInstallPrompt />
       </StyledComponentsRegistry>
     );
   }
@@ -48,6 +50,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
         <Header />
         {children}
         <Footer />
+        <PwaInstallPrompt />
       </motion.div>
     </>
   );

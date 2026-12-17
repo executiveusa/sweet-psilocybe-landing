@@ -1,9 +1,10 @@
 "use client";
 
-import React, { Component, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import React, { Component, Suspense, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
+import { useDevicePerformanceTier } from "@/lib/devicePerformance";
 
 interface FloatingPropStageProps {
   glbUrl: string;
@@ -71,16 +72,11 @@ export default function FloatingPropStage({
   accentColor = "#F6AFCF",
 }: FloatingPropStageProps) {
   const [lost, setLost] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const perfTier = useDevicePerformanceTier();
+  const isMobile = perfTier !== "desktop";
 
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768);
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, []);
-
-  if (lost) return null;
+  // Skip decorative 2MB 3D props on budget/low-RAM phones so /store and /blog scroll effortlessly
+  if (lost || perfTier === "low") return null;
 
   return (
     <PropErrorBoundary>

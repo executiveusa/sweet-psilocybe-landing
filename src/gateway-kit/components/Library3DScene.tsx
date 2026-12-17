@@ -1,9 +1,10 @@
 "use client";
 
-import React, { Component, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import React, { Component, Suspense, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Html, OrbitControls, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
+import { useDevicePerformanceTier } from "@/lib/devicePerformance";
 
 export type LibraryTab = "books" | "documentaries" | "movies";
 
@@ -186,14 +187,8 @@ export default function Library3DScene({
   onSelectTab,
 }: Library3DSceneProps) {
   const [lost, setLost] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768);
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, []);
+  const perfTier = useDevicePerformanceTier();
+  const isMobile = perfTier !== "desktop";
 
   const wings: Array<{
     id: LibraryTab;
@@ -225,7 +220,8 @@ export default function Library3DScene({
     },
   ];
 
-  if (lost) {
+  // On low-end phones or if WebGL context is lost, render the fast 3-wing card switcher directly
+  if (lost || perfTier === "low") {
     return (
       <div className="mx-auto mb-10 grid max-w-4xl gap-4 rounded-3xl border border-fern/30 bg-[#0B0D12]/65 p-6 backdrop-blur-md sm:grid-cols-3">
         {wings.map((w) => {
