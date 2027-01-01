@@ -1,0 +1,86 @@
+icmr_version: "1.0"
+identity:
+  name: "Sweet Psilocybe"
+  purpose: "Govern the existing education and artistic merchandise site with observable proof before release."
+  mode: "brownfield"
+  schema: ".vibe/icmr.schema.json"
+detection:
+  subject_kind: "repo"
+  primary_form: "composite"
+  nested_forms: ["context-map", "pipeline"]
+  role_topology: "role-chain"
+  execution_topology: "agent-led-human-gated"
+  state_topology: "mixed-state"
+  confidence: 0.95
+  assumptions:
+    - "The existing repository contains project law, app sources, ICM playbooks and a canonical Beads JSONL ledger."
+    - "No product ownership or deployment authority is inferred from GitHub access."
+routing:
+  entry: "AGENTS.md"
+  workspace_contract: "CONTEXT.md"
+  current_state: "CONTEXT.md"
+  routes:
+    - id: "project-map"
+      path: "icm/01_SYSTEM_MAP.md"
+      when: "Inspect existing product scope and components."
+    - id: "bounded-proof"
+      path: "docs/evidence/kupuri-bilingual-handoff.md"
+      when: "Verify the staged bilingual handoff and release evidence."
+    - id: "house"
+      path: ".vibe/skills/vibe-engineering/SKILL.md"
+      when: "Perform material engineering under pinned House law."
+roles:
+  - id: "orchestrator"
+    outcome: "Route one approved unit of work while retaining project law and owner control."
+    authority:
+      - "inspect and propose"
+      - "prepare approved bounded code and documentation"
+    forbidden:
+      - "self-approve consequential release"
+      - "publish, deploy, spend or delete without required authorization"
+    inputs: ["ICMR.yaml", "CONTEXT.md", ".beads/issues.jsonl"]
+    outputs: ["bounded change", "evidence record"]
+    escalate_when: ["required proof missing", "ownership or authority unclear"]
+    proof: ["current contract validation passes", "required evidence paths exist"]
+contracts:
+  - id: "step-0-detect"
+    job: "Detect brownfield topology and retain actual routes and state."
+    context:
+      include: ["AGENTS.md", "ICMR.yaml", "CONTEXT.md", ".vibe/manifest.json"]
+      exclude: ["secrets", "unrelated stages"]
+    inputs: ["owner-approved bounded handoff", "actual receiver source and existing task ledger"]
+    process: ["preserve project law", "pin House", "validate schema", "verify paths and claim ready bead"]
+    outputs: ["ICMR.yaml"]
+    validation: ["pinned Step 0 validator and schema pass", "actual paths resolve", "real Beads claim"]
+    gate:
+      required: false
+      approver: null
+  - id: "bounded-handoff"
+    job: "Verify the exact staged bilingual patch and necessary minimum security and build repairs."
+    context:
+      include: ["docs/evidence/kupuri-bilingual-handoff.md", ".beads/issues.jsonl"]
+      exclude: ["production credentials", "customer records"]
+    inputs: ["exact staged patch", "receiver base"]
+    process: ["verify apply", "locked build", "local browser and security audit", "independent review"]
+    outputs: ["candidate change", "proof", "rollback"]
+    validation: ["npm ci --legacy-peer-deps", "npm run build", "npm audit", "local runtime evidence", "independent release review"]
+    gate:
+      required: true
+      approver: "Independent Judge and authorized owner at release boundary"
+gates:
+  - id: "step-0-required"
+    rule: "Material implementation requires a validated, pinned Step 0 and real claimed Bead."
+  - id: "independent-release"
+    rule: "Local proof alone is not a production release; independent review and owner authority required."
+proof:
+  required: ["Step 0 validation", "locked build", "local bilingual runtime proof", "security audit", "independent review"]
+  evidence_paths: ["docs/evidence/kupuri-bilingual-handoff.md"]
+  completion_rule: "Exact candidate evidence and independent approved release required; no production claim from a build."
+sovereignty:
+  owner_controls: ["code", "domain", "hosting", "database", "credentials", "data"]
+  secrets_policy: "never-store-secret-values"
+  irreversible_actions: "human-approval-required-unless-explicitly-delegated"
+rollback:
+  strategy: "Keep the known receiver base and revert only the approved bounded merge if needed."
+  instructions: ["Receiver main base 4e3117d0ec3f0f17e3feb01a9d23a6dfc2bdb973", "Restore previous exact production revision if deployed and separately authorized."]
+outputs: ["ICMR.yaml", "CONTEXT.md", "bounded change", "proof", "review receipt"]
