@@ -8,8 +8,21 @@ const STORAGE_KEY = 'sp_age_verified_v2';
 
 const AgeGate = () => {
   const [showGate, setShowGate] = useState(false);
+  const [lang, setLang] = useState<'en' | 'es'>('en');
 
   useEffect(() => {
+    try {
+      const q = new URLSearchParams(window.location.search).get('lang');
+      if (q === 'es' || q === 'en') {
+        setLang(q);
+        window.localStorage.setItem('sp-lang', q);
+      } else {
+        const saved = window.localStorage.getItem('sp-lang');
+        if (saved === 'es' || saved === 'en') setLang(saved);
+      }
+    } catch {
+      // Ignore storage errors
+    }
     try {
       const verified = window.localStorage.getItem(STORAGE_KEY) === 'true';
       if (!verified) {
@@ -19,6 +32,8 @@ const AgeGate = () => {
       setShowGate(true);
     }
   }, []);
+
+  const isEs = lang === 'es';
 
   const handleConfirm = () => {
     try {
@@ -73,24 +88,36 @@ const AgeGate = () => {
             </div>
 
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A9C0B0]">
-              18+ Educational Sanctuary
+              {isEs ? 'Santuario Educativo 18+' : '18+ Educational Sanctuary'}
             </p>
             <h2
               id="age-gate-title"
               className="mt-2 text-2xl font-bold tracking-tight text-[#F7F3EF]"
             >
-              Confirm You Are 18 or Older
+              {isEs ? 'Confirma que tienes 18 años o más' : 'Confirm You Are 18 or Older'}
             </h2>
             <p
               id="age-gate-description"
               className="mt-3 text-sm leading-relaxed text-[#F7F3EF]/75"
             >
-              Sweet Psilocybe is an independent Pacific Northwest hub for{' '}
-              <strong className="text-[#F6AFCF]">
-                peer-reviewed mushroom research, global books &amp; films, free
-                games, and wearable forest art
-              </strong>
-              . We never sell psilocybin or controlled substances.
+              {isEs ? (
+                <>
+                  Sweet Psilocybe es un espacio independiente del Pacífico Noroeste dedicado a{' '}
+                  <strong className="text-[#F6AFCF]">
+                    investigación micológica revisada por pares, libros y cine global, juegos gratuitos y arte textil del bosque
+                  </strong>
+                  . Nunca vendemos psilocibina ni sustancias controladas.
+                </>
+              ) : (
+                <>
+                  Sweet Psilocybe is an independent Pacific Northwest hub for{' '}
+                  <strong className="text-[#F6AFCF]">
+                    peer-reviewed mushroom research, global books &amp; films, free
+                    games, and wearable forest art
+                  </strong>
+                  . We never sell psilocybin or controlled substances.
+                </>
+              )}
             </p>
 
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
@@ -99,20 +126,21 @@ const AgeGate = () => {
                 onClick={handleConfirm}
                 className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#F6AFCF] px-6 py-3 text-sm font-bold text-[#0B0D12] transition hover:bg-[#FFEDEE] cursor-pointer"
               >
-                I am 18+ — Enter Site
+                {isEs ? 'Soy mayor de 18 — Entrar' : 'I am 18+ — Enter Site'}
               </button>
               <button
                 type="button"
                 onClick={handleExit}
                 className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-[#F7F3EF]/85 transition hover:border-white/40 cursor-pointer"
               >
-                Exit
+                {isEs ? 'Salir' : 'Exit'}
               </button>
             </div>
 
             <p className="mt-5 text-[11px] leading-relaxed text-[#F7F3EF]/45">
-              Educational purposes only — no medical advice. By entering, you
-              confirm you are at least 18 years old.
+              {isEs
+                ? 'Solo fines educativos, sin asesoría médica. Al entrar confirmas que tienes al menos 18 años.'
+                : 'Educational purposes only — no medical advice. By entering, you confirm you are at least 18 years old.'}
             </p>
           </motion.div>
         </motion.div>

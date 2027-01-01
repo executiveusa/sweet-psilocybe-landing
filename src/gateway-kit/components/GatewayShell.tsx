@@ -30,6 +30,7 @@ interface GatewayShellProps {
 export default function GatewayShell({ skin }: GatewayShellProps) {
   const [isNight, setIsNight] = useState(false);
   const [lang, setLang] = useState<"en" | "es">("en");
+  const [langRestored, setLangRestored] = useState(false);
   // Default motion ON so Windows OS power-saver/reduced-motion never silently freezes the 3D scene;
   // users can toggle motion pause anytime via the top-right Motion button.
   const [motionPaused, setMotionPaused] = useState(false);
@@ -40,6 +41,34 @@ export default function GatewayShell({ skin }: GatewayShellProps) {
   const [isMobileViewport, setIsMobileViewport] = useState(false);
 
   const audio = useForestAudio({ volume: skin.audio.volume });
+
+  useEffect(() => {
+    try {
+      const q = new URLSearchParams(window.location.search).get("lang");
+      if (q === "es" || q === "en") {
+        setLang(q);
+        return;
+      }
+      const saved = localStorage.getItem("sp-lang");
+      if (saved === "es" || saved === "en") setLang(saved);
+    } catch {
+      // Storage unavailable
+    } finally {
+      setLangRestored(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    // Strict Mode replays mount effects before queued state commits. Never
+    // persist the server default until the restored locale is committed.
+    if (!langRestored) return;
+    document.documentElement.lang = lang;
+    try {
+      localStorage.setItem("sp-lang", lang);
+    } catch {
+      // Storage unavailable
+    }
+  }, [lang, langRestored]);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)");
