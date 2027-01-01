@@ -21,3 +21,7 @@ Run `node scripts/test-gateway-language.mjs`: actual source effect operations ar
 - `node scripts/test-gateway-language.mjs`: pre-fix regression expected FAIL with EN/EN premature writes; guarded candidate 7/7 PASS.
 - Repeated synthetic Zod/resolver valid/invalid/empty email and environment defaults, explicit true and invalid URL rejection: 6/6 PASS. No real inputs submitted or stored externally.
 - Both test servers stopped. Existing preview triggers remain unchanged. No remote writes, deploys or spending. Council/Judge review and authorized preview/production releases pending.
+
+## Receiver CI compatibility correction
+Initial PR #8 exact head a09e239b87c96820fe923308e2d309bd447e3d76 used baseline workflow CI #53184441122. Node 18 build rejected because Next.js requires Node >=20.9; standalone tsc on fresh checkout failed four static asset imports without generated Next ambient types. Node20 matrix build cancelled by the Node18 failure. Local clean source archive reproduced all four TS2307 failures; `next typegen && tsc --noEmit` generated types and passed. Approved minimum workflow correction replaces Node18 with supported Node22 while retaining Node20, and runs Next typegen in the existing standalone type-check job. No checks disabled or bypassed.
+Vercel commit status independently reported account deployment blocked (https://vercel.com/knowledge/why-is-my-account-deployment-blocked); preview remains unverified. No account changes, manual deployment or spend.
