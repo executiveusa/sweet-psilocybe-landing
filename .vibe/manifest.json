@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "name": "vibe-engineering",
+  "version": "3.1.0",
+  "sourceCommit": "3dc1b1de56e262afe990584c6f9c4d9c2780d4c2",
+  "source": "https://github.com/executiveusa/vibe-engineering",
+  "houseStandard": ".vibe/VIBE_HOUSE_STANDARD.md",
+  "houseSkill": ".vibe/skills/vibe-engineering/SKILL.md",
+  "stageSystem": ".vibe/stage-system.yaml",
+  "installedAt": "2027-01-01T18:43:11.214982+00:00",
+  "mode": "brownfield",
+  "canonicalEntry": [
+    "AGENTS.md",
+    "ICMR.yaml",
+    "CONTEXT.md",
+    ".vibe/VIBE_HOUSE_STANDARD.md"
+  ],
+  "lifecycle": [
+    "INTENT",
+    "SPEC",
+    "PLAN",
+    "BUILD",
+    "PROOF",
+    "COUNCIL",
+    "JUDGE",
+    "SHIP",
+    "OPERATE"
+  ],
+  "distribution": "minimal pinned activation and catalog; other skill bodies load on demand from same sourceCommit",
+  "sourceFiles": {
+    "factory/icm/template/shared/VIBE_HOUSE_STANDARD.md": ".vibe/VIBE_HOUSE_STANDARD.md",
+    "_config/stage-system.yaml": ".vibe/stage-system.yaml",
+    "factory/icm/template/_config/icmr.schema.json": ".vibe/icmr.schema.json",
+    "skills/vibe-engineering/SKILL.md": ".vibe/skills/vibe-engineering/SKILL.md",
+    "skills/vibe-engineering/references/activation-spine.md": ".vibe/skills/vibe-engineering/references/activation-spine.md",
+    "skills/vibe-engineering/scripts/preflight.mjs": ".vibe/skills/vibe-engineering/scripts/preflight.mjs",
+    "skills/workflows/humanlayer/show-me/SKILL.md": ".vibe/skills/workflows/humanlayer/show-me/SKILL.md",
+    "skills/workflows/humanlayer/PROVENANCE.md": ".vibe/skills/workflows/humanlayer/PROVENANCE.md",
+    "skills/workflows/humanlayer/LICENSE": ".vibe/skills/workflows/humanlayer/LICENSE",
+    "skills/INDEX.md": ".vibe/skills/INDEX.md",
+    "skills/workflows/INDEX.md": ".vibe/skills/workflows/INDEX.md",
+    "skills/workflows/registry.json": ".vibe/skills/workflows/registry.json",
+    "LICENSE": ".vibe/LICENSE"
+  }
+}

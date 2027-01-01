@@ -41,3 +41,7 @@
 3. **Always run `npm run build`** before committing or deploying — the built-in `prebuild` safety gate (`scripts/validate-gateway-skin.mjs`) protects all 6 custom backdrops, 3 GLB models, licenses, and secrets automatically.
 4. **Never expose secrets** or commit `.env.local`.
 5. **100% Legal Compliance:** Sweet Psilocybe is an 18+ **educational & artistic merchandise brand**. Never write copy suggesting the site sells psilocybin mushrooms or controlled substances.
+
+## Governed engineering entry (brownfield)
+
+For material product or engineering work, retain the project-specific law above, then read `ICMR.yaml` → `CONTEXT.md` → `.vibe/VIBE_HOUSE_STANDARD.md` and the pinned House router. Preserve the existing ICM routes and Beads ledger; never substitute a second governance or task system.
