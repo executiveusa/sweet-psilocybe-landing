@@ -62,12 +62,20 @@ export default function GatewayShell({ skin }: GatewayShellProps) {
     // Strict Mode replays mount effects before queued state commits. Never
     // persist the server default until the restored locale is committed.
     if (!langRestored) return;
+    const previousDocumentLang = document.documentElement.lang;
     document.documentElement.lang = lang;
     try {
       localStorage.setItem("sp-lang", lang);
     } catch {
       // Storage unavailable
     }
+    // The gateway owns this document-language override only while mounted.
+    // Preserve the stored preference for returning visitors.
+    return () => {
+      if (document.documentElement.lang === lang) {
+        document.documentElement.lang = previousDocumentLang;
+      }
+    };
   }, [lang, langRestored]);
 
   useEffect(() => {

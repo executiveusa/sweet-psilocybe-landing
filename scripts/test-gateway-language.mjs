@@ -36,6 +36,9 @@ function run({saved, query = '', unavailable = false, expected}) {
   });
   const state = [], queued = new Map();
   let previousDeps = [];
+  const cleanups = [];
+  function cleanup(i) { if (typeof cleanups[i]==='function') cleanups[i](); cleanups[i]=undefined; }
+  function unmount() { cleanups.forEach((_,i)=>cleanup(i)); }
   function frame() {
     let si=0;
     const effects=[];
@@ -50,7 +53,10 @@ function run({saved, query = '', unavailable = false, expected}) {
   // Strict Mode mount setup → cleanup → setup executes the very same closures.
   // State queued in the first setup is not visible in either setup.
   const mount=frame();
-  for(let replay=0; replay<2; replay++) for(const effect of mount.effects) effect.callback();
+  for(let replay=0; replay<2; replay++) {
+    if(replay) unmount();
+    mount.effects.forEach((effect,i)=>{cleanups[i]=effect.callback();});
+  }
   assert.deepEqual(writes, [], 'Server default must not persist before restore commits');
   previousDeps=mount.effects.map(e=>e.deps);
   commit();
@@ -58,7 +64,7 @@ function run({saved, query = '', unavailable = false, expected}) {
     const f=frame();
     f.effects.forEach((e,i)=>{
       const old=previousDeps[i];
-      if(!old||e.deps.length!==old.length||e.deps.some((v,j)=>!Object.is(v,old[j]))) e.callback();
+      if(!old||e.deps.length!==old.length||e.deps.some((v,j)=>!Object.is(v,old[j]))) { cleanup(i); cleanups[i]=e.callback(); }
     });
     previousDeps=f.effects.map(e=>e.deps);
     return f;
@@ -71,6 +77,10 @@ function run({saved, query = '', unavailable = false, expected}) {
   restored.result.setLang(next);commit();changedFrame();
   assert.equal(doc.documentElement.lang,next);
   if(!unavailable) assert.equal(stored,next);
+  // Unmount must return English routes to the root layout language, while keeping the visitor preference.
+  unmount();
+  assert.equal(doc.documentElement.lang,'en','Gateway unmount restores the original document language');
+  if(!unavailable) assert.equal(stored,next,'Gateway unmount retains the selected language');
 }
 const cases=[
   {name:'saved Spanish survives replay',saved:'es',expected:'es'},

@@ -58,6 +58,7 @@ const AgeGate = () => {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
           role="dialog"
+          lang={lang}
           aria-modal="true"
           aria-labelledby="age-gate-title"
           aria-describedby="age-gate-description"

@@ -33,6 +33,7 @@ try {
     await page.locator('#age-gate-title').waitFor({timeout:30000});
     await page.waitForFunction(expected=>document.documentElement.lang===expected,expected);
     assert.equal(await page.locator('#age-gate-title').textContent(),expected==='es'?'Confirma que tienes 18 años o más':'Confirm You Are 18 or Older');
+    assert.equal(await page.locator('[aria-labelledby=age-gate-title]').getAttribute('lang'),expected);
     const state=await page.evaluate(()=>({saved:localStorage.getItem('sp-lang'),writes:window.__localeWrites}));
     assert.equal(state.saved,expected);
     assert(state.writes.length>0,'Restored locale must actually persist');
@@ -58,9 +59,21 @@ try {
   assert(await page.evaluate(()=>localStorage.getItem('sp_age_verified_v2')==='true'&&localStorage.getItem('sp-lang')==='es'));
   assert.equal(await page.locator('#age-gate-title').count(),0);
   console.log(JSON.stringify({name:'age confirm, language toggle and reload',pass:true}));passed++;
+  // Actual Next client navigation, not a full document reload. English landing
+  // must restore the root language but retain Spanish for the gateway return.
+  await page.evaluate(()=>{window.__gatewaySpaMarker=true;});
+  await page.locator('header a[href="/landing"]').first().click();
+  await page.waitForURL('**/landing');
+  await page.waitForFunction(()=>document.documentElement.lang==='en');
+  assert(await page.evaluate(()=>window.__gatewaySpaMarker===true&&localStorage.getItem('sp-lang')==='es'));
+  await page.locator('header a[href="/"]').first().click();
+  await page.waitForURL(origin.href);
+  await page.waitForFunction(()=>document.documentElement.lang==='es');
+  assert(await page.evaluate(()=>window.__gatewaySpaMarker===true&&localStorage.getItem('sp-lang')==='es'));
+  console.log(JSON.stringify({name:'Spanish gateway to English landing and return (SPA navigation)',pass:true}));passed++;
   await context.close();
 } finally {
   await browser.close();
 }
-console.log(passed+'/5 actual browser cases PASS');
-assert.equal(passed,5);
+console.log(passed+'/6 actual browser cases PASS');
+assert.equal(passed,6);
